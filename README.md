@@ -5,7 +5,7 @@ Installs and configures the vnStat network traffic monitor on Debian.
 ## What it does
 
 - Installs `vnstat` through the `apt` role.
-- Sets the values of `vnstat_config` in `/etc/vnstat.conf`, replacing the commented defaults in place, and restarts the daemon after a change.
+- Writes `/etc/vnstat.conf` from the default configuration of vnStat 2.13, the Debian 13 version, with the Ansible managed header. Only the list limits and the data retention options can be set, and only those given a value are; all other options stay commented with their defaults, as in the package. Restarts the daemon after a change.
 - Enables and starts the `vnstat` daemon, which adds the host's interfaces to its database on the first start.
 
 ## Requirements
@@ -19,18 +19,28 @@ Installs and configures the vnStat network traffic monitor on Debian.
 | `vnstat_service` | `true` | Enable, start and restart the daemon |
 | `vnstat_packages` | `['vnstat']` | Packages to install |
 | `vnstat_config_file` | `/etc/vnstat.conf` | Configuration file |
-| `vnstat_config` | `{}` | Settings to set; strings are written quoted, numbers as they are |
+| `vnstat_list_5_mins` | `48` | `List5Mins`, 5 minute entries listed |
+| `vnstat_list_hours` | `72` | `ListHours`, hourly entries listed |
+| `vnstat_list_days` | | `ListDays`, daily entries listed |
+| `vnstat_list_months` | | `ListMonths`, monthly entries listed |
+| `vnstat_list_years` | | `ListYears`, yearly entries listed |
+| `vnstat_list_top` | `50` | `ListTop`, top days listed |
+| `vnstat_5_minute_hours` | `72` | `5MinuteHours`, hours of 5 minute data kept |
+| `vnstat_hourly_days` | | `HourlyDays`, days of hourly data kept |
+| `vnstat_daily_days` | | `DailyDays`, days of daily data kept |
+| `vnstat_monthly_months` | | `MonthlyMonths`, months of monthly data kept |
+| `vnstat_yearly_years` | | `YearlyYears`, years of yearly data kept |
+| `vnstat_top_day_entries` | `100` | `TopDayEntries`, top days kept |
+
+An option left empty (`null`) stays commented in the file with the vnStat default. For the list limits `0` means all entries; for the retention options `-1` means unlimited and `0` disables the data. See `man vnstat.conf`.
 
 ## Usage
 
 ```yaml
-vnstat_config:
-  Interface: eth0
-  UnitMode: 1
-  MonthRotate: 5
+vnstat_list_days: 60
+vnstat_daily_days: 365
+vnstat_list_top:  # back to the vnStat default
 ```
-
-See `man vnstat.conf` for the settings.
 
 ## Tags
 

@@ -2,26 +2,13 @@
 # vnstat tasks
 
 
-- name: Add managed header to {{ vnstat_config_file }}
-  ansible.builtin.lineinfile:
-    path: '{{ vnstat_config_file }}'
-    line: "# {{ lookup('ansible.builtin.config', 'DEFAULT_MANAGED_STR') }}"
-    insertbefore: BOF
-  become: true
-  when: vnstat_config | length > 0
-  tags: ['vnstat', 'config']
-
-
-# strings are quoted, numbers are not; a commented default is replaced in place
-- name: Set vnstat settings in {{ vnstat_config_file }}
-  ansible.builtin.lineinfile:
-    path: '{{ vnstat_config_file }}'
-    regexp: '^;?\s*{{ item.key }}\s'
-    line: >-
-      {{ item.key }} {{ item.value if item.value is number else '"' ~ item.value ~ '"' }}
-  loop: '{{ vnstat_config | dict2items }}'
-  loop_control:
-    label: '{{ item.key }}'
+- name: Configure vnstat in {{ vnstat_config_file }}
+  ansible.builtin.template:
+    src: etc/vnstat.conf.j2
+    dest: '{{ vnstat_config_file }}'
+    owner: root
+    group: root
+    mode: '0644'
   become: true
   notify: Restart vnstat
   tags: ['vnstat', 'config']

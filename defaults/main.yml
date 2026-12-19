@@ -8,4 +8,22 @@ vnstat_packages:
   - vnstat
 
 vnstat_config_file: /etc/vnstat.conf
-vnstat_config: {}
+
+
+# options of vnstat_config_file; an option left at null stays commented with its default
+
+# list output entry limits (0 = all)
+vnstat_list_5_mins: 48
+vnstat_list_hours: 72
+vnstat_list_days:
+vnstat_list_months:
+vnstat_list_years:
+vnstat_list_top: 50
+
+# data retention durations (-1 = unlimited, 0 = feature disabled)
+vnstat_5_minute_hours: 72
+vnstat_hourly_days:
+vnstat_daily_days:
+vnstat_monthly_months:
+vnstat_yearly_years:
+vnstat_top_day_entries: 100
