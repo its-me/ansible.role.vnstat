@@ -6,7 +6,7 @@ Installs and configures the vnStat network traffic monitor on Debian.
 
 - Installs `vnstat` through the `apt` role.
 - Writes `/etc/vnstat.conf` from the default configuration of vnStat 2.13, the Debian 13 version, with the Ansible managed header. Only the list limits and the data retention options can be set, and only those given a value are; all other options stay commented with their defaults, as in the package. Restarts the daemon after a change.
-- Enables and starts the `vnstat` daemon, which adds the host's interfaces to its database on the first start.
+- Enables and starts the `vnstat` daemon with `vnstat_enabled` on; otherwise disables and stops it, which is the default. On its first start the daemon adds the host's interfaces to its database.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ Installs and configures the vnStat network traffic monitor on Debian.
 
 | Variable | Default | Description |
 |---|---|---|
-| `vnstat_service` | `true` | Enable, start and restart the daemon |
+| `vnstat_enabled` | `false` | Enable and start the daemon and restart it after a change; otherwise disable and stop it |
 | `vnstat_packages` | `['vnstat']` | Packages to install |
 | `vnstat_config_file` | `/etc/vnstat.conf` | Configuration file |
 | `vnstat_list_5_mins` | `50` | `List5Mins`, 5 minute entries listed |
@@ -53,7 +53,7 @@ vnstat_list_top:  # back to the vnStat default
 
 ## Testing
 
-The Molecule scenario in `molecule/default` runs the role in an unprivileged Debian container, checks that a second run changes nothing and verifies the package and the configuration. The container has no systemd, so the scenario turns `vnstat_service` off:
+The Molecule scenario in `molecule/default` runs the role in an unprivileged Debian container, checks that a second run changes nothing and verifies the package, the configuration and the interfaces added by the daemon, which the container runs through its init script:
 
 ```bash
 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:$PWD" -w "$PWD" -e HOME=/tmp ghcr.io/its-me/ansible:molecule test

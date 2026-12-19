@@ -14,11 +14,10 @@
   tags: ['vnstat', 'config']
 
 
-- name: Enable and start vnstat
+- name: Set state of vnstat service
   ansible.builtin.service:
     name: vnstat
-    enabled: true
-    state: started
+    enabled: '{{ vnstat_enabled }}'
+    state: '{{ "started" if vnstat_enabled else "stopped" }}'
   become: true
-  when: vnstat_service
   tags: ['vnstat', 'service']

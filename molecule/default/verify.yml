@@ -13,12 +13,18 @@
         src: /etc/vnstat.conf
       register: verify_config
 
+    - name: Read interfaces in the database of the daemon
+      ansible.builtin.command: vnstat --dbiflist 1
+      register: verify_interfaces
+      changed_when: false
+
     - name: Check package and configuration
       vars:
         verify_content: '{{ verify_config.content | b64decode }}'
       ansible.builtin.assert:
         that:
           - "'vnstat' in ansible_facts['packages']"
+          - "'eth0' in verify_interfaces.stdout_lines"
           - verify_content is search('^# Ansible managed')
           - verify_content is search('(?m)^List5Mins      50$')
           - verify_content is search('(?m)^ListHours      48$')

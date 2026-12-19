@@ -7,4 +7,4 @@
   ansible.builtin.service:
     name: vnstat
     state: restarted
-  when: vnstat_service
+  when: vnstat_enabled

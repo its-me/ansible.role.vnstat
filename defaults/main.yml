@@ -2,7 +2,7 @@
 # vnstat defaults
 
 
-vnstat_service: true
+vnstat_enabled: false
 
 vnstat_packages:
   - vnstat

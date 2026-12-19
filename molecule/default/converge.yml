@@ -5,8 +5,7 @@
 - name: Converge
   hosts: all
   vars:
-    # the instance has no systemd to run the daemon
-    vnstat_service: false
+    vnstat_enabled: true
     vnstat_list_days: 0
     vnstat_list_top:
   roles:
