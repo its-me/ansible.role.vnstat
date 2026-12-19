@@ -1,0 +1,27 @@
+---
+# vnstat molecule verify
+
+
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Read installed packages
+      ansible.builtin.package_facts:
+
+    - name: Read configuration
+      ansible.builtin.slurp:
+        src: /etc/vnstat.conf
+      register: verify_config
+
+    - name: Check package and configuration
+      vars:
+        verify_content: '{{ verify_config.content | b64decode }}'
+      ansible.builtin.assert:
+        that:
+          - "'vnstat' in ansible_facts['packages']"
+          - verify_content is search('^# Ansible managed')
+          - verify_content is search('(?m)^Interface "eth0"$')
+          - verify_content is search('(?m)^UnitMode 1$')
+          - verify_content is search('(?m)^MonthRotate 5$')
+          - verify_content is not search('(?m)^;\s*(Interface|UnitMode|MonthRotate)\s')
+          - verify_content is search('(?m)^;DatabaseDir ')

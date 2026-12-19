@@ -1,0 +1,16 @@
+---
+# vnstat meta
+
+
+dependencies:
+  - role: apt
+    apt_packages: '{{ vnstat_packages }}'
+    tags: ['vnstat', 'packages']
+
+
+galaxy_info:
+  standalone: false
+  role_name: vnstat
+  namespace: its_me
+  author: Sergey Kanafyev
+  description: Installs and configures the vnStat network traffic monitor on Debian

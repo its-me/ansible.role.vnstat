@@ -1,0 +1,11 @@
+---
+# vnstat defaults
+
+
+vnstat_service: true
+
+vnstat_packages:
+  - vnstat
+
+vnstat_config_file: /etc/vnstat.conf
+vnstat_config: {}

@@ -1,0 +1,10 @@
+---
+# vnstat handlers
+
+
+- name: Restart vnstat
+  become: true
+  ansible.builtin.service:
+    name: vnstat
+    state: restarted
+  when: vnstat_service

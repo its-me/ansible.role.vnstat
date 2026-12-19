@@ -1,0 +1,15 @@
+---
+# vnstat molecule converge
+
+
+- name: Converge
+  hosts: all
+  vars:
+    # the instance has no systemd to run the daemon
+    vnstat_service: false
+    vnstat_config:
+      Interface: eth0
+      UnitMode: 1
+      MonthRotate: 5
+  roles:
+    - role: its_me.vnstat
