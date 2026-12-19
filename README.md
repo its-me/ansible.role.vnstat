@@ -19,17 +19,17 @@ Installs and configures the vnStat network traffic monitor on Debian.
 | `vnstat_service` | `true` | Enable, start and restart the daemon |
 | `vnstat_packages` | `['vnstat']` | Packages to install |
 | `vnstat_config_file` | `/etc/vnstat.conf` | Configuration file |
-| `vnstat_list_5_mins` | `48` | `List5Mins`, 5 minute entries listed |
-| `vnstat_list_hours` | `72` | `ListHours`, hourly entries listed |
-| `vnstat_list_days` | | `ListDays`, daily entries listed |
-| `vnstat_list_months` | | `ListMonths`, monthly entries listed |
-| `vnstat_list_years` | | `ListYears`, yearly entries listed |
+| `vnstat_list_5_mins` | `50` | `List5Mins`, 5 minute entries listed |
+| `vnstat_list_hours` | `48` | `ListHours`, hourly entries listed |
+| `vnstat_list_days` | `31` | `ListDays`, daily entries listed |
+| `vnstat_list_months` | `37` | `ListMonths`, monthly entries listed |
+| `vnstat_list_years` | `0` | `ListYears`, yearly entries listed |
 | `vnstat_list_top` | `50` | `ListTop`, top days listed |
 | `vnstat_5_minute_hours` | `72` | `5MinuteHours`, hours of 5 minute data kept |
-| `vnstat_hourly_days` | | `HourlyDays`, days of hourly data kept |
-| `vnstat_daily_days` | | `DailyDays`, days of daily data kept |
-| `vnstat_monthly_months` | | `MonthlyMonths`, months of monthly data kept |
-| `vnstat_yearly_years` | | `YearlyYears`, years of yearly data kept |
+| `vnstat_hourly_days` | `7` | `HourlyDays`, days of hourly data kept |
+| `vnstat_daily_days` | `100` | `DailyDays`, days of daily data kept |
+| `vnstat_monthly_months` | `37` | `MonthlyMonths`, months of monthly data kept |
+| `vnstat_yearly_years` | `-1` | `YearlyYears`, years of yearly data kept |
 | `vnstat_top_day_entries` | `100` | `TopDayEntries`, top days kept |
 
 An option left empty (`null`) stays commented in the file with the vnStat default. For the list limits `0` means all entries; for the retention options `-1` means unlimited and `0` disables the data. See `man vnstat.conf`.
